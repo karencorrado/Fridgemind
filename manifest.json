@@ -1,0 +1,11 @@
+{
+  "name": "FridgeMind",
+  "short_name": "FridgeMind",
+  "description": "Aplicativo inteligente para controle de alimentos, redução de desperdício e sugestões de receitas com IA.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#009B72",
+  "orientation": "portrait",
+  "icons": []
+}

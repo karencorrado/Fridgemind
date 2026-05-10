@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#009B72">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FridgeMind">
+<link rel="manifest" href="manifest.json">
+<title>FridgeMind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+  <div class="notch"></div>
+  <div class="screen">
+
+    <div class="view active" id="v-splash">
+      <div class="splash" style="height:100%">
+        <div class="splash-logo fade-up">
+          <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="4" width="32" height="36" rx="8" fill="white" fill-opacity="0.9"/>
+            <rect x="12" y="10" width="8" height="12" rx="3" fill="#009B72"/>
+            <rect x="24" y="10" width="8" height="8" rx="3" fill="#009B72" fill-opacity="0.6"/>
+            <rect x="12" y="26" width="20" height="4" rx="2" fill="#009B72" fill-opacity="0.4"/>
+            <circle cx="34" cy="10" r="5" fill="#F59E0B"/>
+            <text x="34" y="13.5" text-anchor="middle" fill="white" font-size="7" font-weight="800">3</text>
+          </svg>
+        </div>
+        <h1 class="fade-up-2">FridgeMind</h1>
+        <p class="fade-up-3">A inteligência por trás da sua geladeira.</p>
+        <div class="splash-dots fade-up-4">
+          <div class="splash-dot active"></div>
+          <div class="splash-dot"></div>
+          <div class="splash-dot"></div>
+        </div>
+        <button class="splash-btn fade-up-4" onclick="go('v-home')">Começar →</button>
+        <p style="color:rgba(255,255,255,.5);font-size:12px;margin-top:16px;cursor:pointer" onclick="go('v-auth')">Já tenho conta</p>
+      </div>
+    </div>
+
+    <div class="view" id="v-auth">
+      <div class="auth">
+        <div class="auth-logo">
+          <div class="dot">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="1" width="14" height="16" rx="4" fill="white" fill-opacity=".9"/><rect x="5" y="4" width="3" height="5" rx="1.5" fill="#009B72"/><rect x="10" y="4" width="3" height="3" rx="1.5" fill="#009B72" fill-opacity=".6"/></svg>
+          </div>
+          <span style="font-size:16px;font-weight:800;color:var(--navy)">FridgeMind</span>
+        </div>
+        <h2>Bem-vindo de volta 👋</h2>
+        <p class="sub">Entre para continuar gerenciando sua geladeira</p>
+        <div class="field fade-up"><label>E-mail</label><input type="email" placeholder="seu@email.com"></div>
+        <div class="field fade-up-2"><label>Senha</label><input type="password" placeholder="••••••••"></div>
+        <p style="text-align:right;font-size:13px;color:var(--em);font-weight:600;cursor:pointer;margin-bottom:16px">Esqueceu a senha?</p>
+        <button class="auth-btn fade-up-3" onclick="go('v-home')">Entrar</button>
+        <div class="auth-divider">ou continue com</div>
+        <div class="social-btns fade-up-4">
+          <button class="social-btn" onclick="go('v-home')"><span style="font-size:18px">🍎</span> Apple</button>
+          <button class="social-btn" onclick="go('v-home')">
+            <svg width="18" height="18" viewBox="0 0 18 18"><path d="M16.51 7.57H9v3.14h4.28C12.84 13.03 11.12 14 9 14a5 5 0 110-10c1.24 0 2.36.45 3.23 1.19l2.36-2.36A8.5 8.5 0 109 17.5c4.42 0 8.5-3.2 8.5-8.5 0-.68-.07-1.31-.2-1.93h-.79z" fill="#4285F4"/></svg> Google
+          </button>
+        </div>
+        <p class="auth-switch">Não tem conta? <span onclick="go('v-home')">Cadastre-se grátis</span></p>
+      </div>
+    </div>
+
+    <div class="view" id="v-home">
+      <div class="home">
+        <div class="home-header">
+          <div class="hh-top">
+            <div><div class="hh-greeting">Bom dia,</div><div class="hh-name">Ana Beatriz ✨</div></div>
+            <div class="hh-avatar" onclick="go('v-notif')" style="cursor:pointer">AB</div>
+          </div>
+          <div class="hh-stats fade-up-2">
+            <div class="hh-stat"><div class="val">24</div><div class="lbl">Itens</div></div>
+            <div class="hh-stat"><div class="val">3</div><div class="lbl">Vencendo</div></div>
+            <div class="hh-stat"><div class="val">R$47</div><div class="lbl">Economia</div></div>
+          </div>
+        </div>
+        <div class="home-content">
+          <div class="alert-card fade-up">
+            <div class="alert-icon">⚠️</div>
+            <div class="alert-text"><div class="t">3 itens vencem em breve</div><div class="s">Leite, Iogurte, Tomates — use hoje</div></div>
+          </div>
+          <div class="section-title fade-up-2">Consumir primeiro <span onclick="go('v-fridge')">Ver tudo</span></div>
+          <div class="food-scroll">
+            <div class="food-chip red"><div class="fc-dot" style="background:#E8543A"></div><div><div class="fc-name">🥛 Leite</div><div class="fc-date">Vence hoje</div></div></div>
+            <div class="food-chip red"><div class="fc-dot" style="background:#F59E0B"></div><div><div class="fc-name">🍅 Tomates</div><div class="fc-date">2 dias</div></div></div>
+            <div class="food-chip"><div class="fc-dot" style="background:#009B72"></div><div><div class="fc-name">🥚 Ovos</div><div class="fc-date">8 dias</div></div></div>
+            <div class="food-chip"><div class="fc-dot" style="background:#009B72"></div><div><div class="fc-name">🧀 Queijo</div><div class="fc-date">12 dias</div></div></div>
+          </div>
+          <div class="savings-card fade-up-3">
+            <div class="savings-icon">💰</div>
+            <div class="savings-text"><div class="t">ECONOMIZADO ESTE MÊS</div><div class="v">R$127,40</div><div class="s">↑ 23% vs mês passado</div></div>
+          </div>
+          <div class="section-title fade-up-3">Receitas para hoje <span onclick="go('v-recipes')">Ver todas</span></div>
+          <div class="recipe-cards">
+            <div class="recipe-card" onclick="go('v-recipes')"><div class="rc-img" style="background:#FFF3E0">🍳</div><div class="rc-body"><div class="rc-title">Omelete de Queijo</div><div class="rc-meta"><span class="rc-tag">⏱ 10 min</span><span class="rc-tag">Fácil</span></div></div></div>
+            <div class="recipe-card" onclick="go('v-recipes')"><div class="rc-img" style="background:#FFF0F5">🍝</div><div class="rc-body"><div class="rc-title">Macarrão ao Sugo</div><div class="rc-meta"><span class="rc-tag">⏱ 25 min</span><span class="rc-tag">Médio</span></div></div></div>
+            <div class="recipe-card" onclick="go('v-recipes')"><div class="rc-img" style="background:#F0FFF4">🥗</div><div class="rc-body"><div class="rc-title">Salada Fresca</div><div class="rc-meta"><span class="rc-tag">⏱ 5 min</span><span class="rc-tag">Fácil</span></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item active" onclick="go('v-home')"><div class="nav-icon">🏠</div><div class="nav-label">Início</div></div>
+        <div class="nav-item" onclick="go('v-fridge')"><div class="nav-icon">🧊</div><div class="nav-label">Geladeira</div></div>
+        <div class="nav-fab" onclick="go('v-add')">+</div>
+        <div class="nav-item" onclick="go('v-recipes')"><div class="nav-icon">🍽</div><div class="nav-label">Receitas</div></div>
+        <div class="nav-item" onclick="go('v-profile')"><div class="nav-icon">👤</div><div class="nav-label">Perfil</div></div>
+      </div>
+    </div>
+
+    <div class="view" id="v-fridge">
+      <div class="fridge">
+        <div class="fridge-header">
+          <h2>🧊 Minha Geladeira</h2>
+          <div class="fridge-tabs">
+            <button class="ftab active">Geladeira</button>
+            <button class="ftab" onclick="go('v-pantry')">Despensa</button>
+            <button class="ftab" onclick="go('v-shopping')">Lista</button>
+          </div>
+        </div>
+        <div class="search-bar"><span>🔍</span><input placeholder="Buscar alimentos..."></div>
+        <div class="food-list">
+          <div class="food-item fade-up"><div class="fi-emoji">🥛</div><div class="fi-info"><div class="fi-name">Leite Integral</div><div class="fi-meta">1 litro · Prateleira superior</div><div class="cat-pill">🥤 Laticínios</div></div><div class="fi-badge red">Hoje</div></div>
+          <div class="food-item fade-up-2"><div class="fi-emoji">🥚</div><div class="fi-info"><div class="fi-name">Ovos Caipira</div><div class="fi-meta">12 unid · Gaveta</div><div class="cat-pill">🥚 Proteínas</div></div><div class="fi-badge green">8 dias</div></div>
+          <div class="food-item fade-up-3"><div class="fi-emoji">🧀</div><div class="fi-info"><div class="fi-name">Queijo Minas</div><div class="fi-meta">400g · Gaveta de frios</div><div class="cat-pill">🧀 Laticínios</div></div><div class="fi-badge green">12 dias</div></div>
+          <div class="food-item fade-up-4"><div class="fi-emoji">🍅</div><div class="fi-info"><div class="fi-name">Tomates</div><div class="fi-meta">6 unid · Gaveta de vegetais</div><div class="cat-pill">🥦 Vegetais</div></div><div class="fi-badge yellow">2 dias</div></div>
+          <div class="food-item" style="animation:fadeUp .4s .4s ease both"><div class="fi-emoji">🥕</div><div class="fi-info"><div class="fi-name">Cenouras Baby</div><div class="fi-meta">300g · Gaveta de vegetais</div><div class="cat-pill">🥦 Vegetais</div></div><div class="fi-badge green">5 dias</div></div>
+          <div class="food-item" style="animation:fadeUp .4s .5s ease both"><div class="fi-emoji">🧈</div><div class="fi-info"><div class="fi-name">Manteiga</div><div class="fi-meta">200g · Porta da geladeira</div><div class="cat-pill">🧀 Laticínios</div></div><div class="fi-badge green">21 dias</div></div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="go('v-home')"><div class="nav-icon">🏠</div><div class="nav-label">Início</div></div>
+        <div class="nav-item active"><div class="nav-icon">🧊</div><div class="nav-label">Geladeira</div></div>
+        <div class="nav-fab" onclick="go('v-add')">+</div>
+        <div class="nav-item" onclick="go('v-recipes')"><div class="nav-icon">🍽</div><div class="nav-label">Receitas</div></div>
+        <div class="nav-item" onclick="go('v-profile')"><div class="nav-icon">👤</div><div class="nav-label">Perfil</div></div>
+      </div>
+    </div>
+
+    <div class="view" id="v-pantry">
+      <div class="fridge">
+        <div class="fridge-header">
+          <h2>🫙 Minha Despensa</h2>
+          <div class="fridge-tabs">
+            <button class="ftab" onclick="go('v-fridge')">Geladeira</button>
+            <button class="ftab active">Despensa</button>
+            <button class="ftab" onclick="go('v-shopping')">Lista</button>
+          </div>
+        </div>
+        <div class="search-bar"><span>🔍</span><input placeholder="Buscar na despensa..."></div>
+        <div class="food-list">
+          <div class="food-item fade-up"><div class="fi-emoji">🍚</div><div class="fi-info"><div class="fi-name">Arroz Integral</div><div class="fi-meta">2 kg · Prateleira</div><div class="cat-pill">🌾 Grãos</div></div><div class="fi-badge green">180 dias</div></div>
+          <div class="food-item fade-up-2"><div class="fi-emoji">🫘</div><div class="fi-info"><div class="fi-name">Feijão Carioca</div><div class="fi-meta">1 kg · Prateleira</div><div class="cat-pill">🌾 Grãos</div></div><div class="fi-badge green">240 dias</div></div>
+          <div class="food-item fade-up-3"><div class="fi-emoji">🍝</div><div class="fi-info"><div class="fi-name">Macarrão Espaguete</div><div class="fi-meta">500g · Armário</div><div class="cat-pill">🌾 Massas</div></div><div class="fi-badge green">60 dias</div></div>
+          <div class="food-item fade-up-4"><div class="fi-emoji">🫒</div><div class="fi-info"><div class="fi-name">Azeite Extra Virgem</div><div class="fi-meta">500ml · Armário</div><div class="cat-pill">🫙 Condimentos</div></div><div class="fi-badge yellow">14 dias</div></div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="go('v-home')"><div class="nav-icon">🏠</div><div class="nav-label">Início</div></div>
+        <div class="nav-item active"><div class="nav-icon">🧊</div><div class="nav-label">Geladeira</div></div>
+        <div class="nav-fab" onclick="go('v-add')">+</div>
+        <div class="nav-item" onclick="go('v-recipes')"><div class="nav-icon">🍽</div><div class="nav-label">Receitas</div></div>
+        <div class="nav-item" onclick="go('v-profile')"><div class="nav-icon">👤</div><div class="nav-label">Perfil</div></div>
+      </div>
+    </div>
+
+    <div class="view" id="v-add">
+      <div class="add-screen">
+        <div class="add-header">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+            <span style="font-size:20px;cursor:pointer" onclick="go('v-home')">←</span>
+            <h2 style="margin:0">Adicionar Alimento</h2>
+          </div>
+        </div>
+        <div class="add-methods">
+          <div class="add-method active"><div class="am-icon">✍️</div><div class="am-title">Manual</div><div class="am-sub">Digitar dados</div></div>
+          <div class="add-method" onclick="toggleMethod(this)"><div class="am-icon">📷</div><div class="am-title">Câmera</div><div class="am-sub">Foto do item</div></div>
+          <div class="add-method" onclick="toggleMethod(this)"><div class="am-icon">📊</div><div class="am-title">Código</div><div class="am-sub">Leitor código</div></div>
+          <div class="add-method" onclick="toggleMethod(this)"><div class="am-icon">🤖</div><div class="am-title">IA / NF</div><div class="am-sub">Nota Fiscal</div></div>
+        </div>
+        <div class="add-form">
+          <div class="af-section fade-up"><div class="af-label">Nome do alimento</div><input class="af-input" placeholder="Ex: Leite Integral, Tomates..."></div>
+          <div class="af-section fade-up-2">
+            <div class="af-label">Categoria</div>
+            <div class="af-cats">
+              <button class="af-cat sel">🥤 Laticínios</button>
+              <button class="af-cat" onclick="selCat(this)">🥦 Vegetais</button>
+              <button class="af-cat" onclick="selCat(this)">🥩 Carnes</button>
+              <button class="af-cat" onclick="selCat(this)">🌾 Grãos</button>
+              <button class="af-cat" onclick="selCat(this)">🍎 Frutas</button>
+              <button class="af-cat" onclick="selCat(this)">🫙 Outros</button>
+            </div>
+          </div>
+          <div class="af-row fade-up-3">
+            <div class="af-section"><div class="af-label">Quantidade</div><input class="af-input" placeholder="Ex: 1 litro"></div>
+            <div class="af-section"><div class="af-label">Validade</div><input class="af-input" type="date"></div>
+          </div>
+          <div class="af-section fade-up-4">
+            <div class="af-label">Local</div>
+            <div class="af-cats">
+              <button class="af-cat sel">🧊 Geladeira</button>
+              <button class="af-cat" onclick="selCat(this)">🫙 Despensa</button>
+              <button class="af-cat" onclick="selCat(this)">❄️ Freezer</button>
+            </div>
+          </div>
+          <button class="add-cta fade-up-4" onclick="go('v-fridge')">✓ Salvar Alimento</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="v-recipes">
+      <div class="recipes">
+        <div class="recipes-header"><h2>🍽 Receitas Inteligentes</h2><p style="font-size:13px;color:var(--gray4);margin-top:4px">Baseadas nos seus alimentos atuais</p></div>
+        <div class="rec-hero"><div class="rh-emoji">🤖</div><div class="rh-text"><div class="t">IA DO FRIDGEMIND</div><div class="v">3 receitas urgentes</div><div class="s">Use itens próximos do vencimento</div></div></div>
+        <div style="height:12px"></div>
+        <div class="rec-ai-banner"><div class="rab-icon">✨</div><div class="rab-text"><div class="t">SUGESTÃO INTELIGENTE</div><div class="v">Omelete perfeita com leite e ovos que vencem hoje!</div></div></div>
+        <div class="rec-grid">
+          <div class="rec-card fade-up"><div class="recg-img">🍳</div><div class="recg-body"><div class="recg-title">Omelete de Queijo</div><div class="recg-time">⏱ 10 min · Fácil</div><div class="recg-tags"><span class="recg-tag have">Ovos ✓</span><span class="recg-tag have">Queijo ✓</span></div></div></div>
+          <div class="rec-card fade-up-2"><div class="recg-img">🍝</div><div class="recg-body"><div class="recg-title">Macarrão ao Sugo</div><div class="recg-time">⏱ 25 min · Médio</div><div class="recg-tags"><span class="recg-tag have">Massa ✓</span><span class="recg-tag have">Tomate ✓</span></div></div></div>
+          <div class="rec-card fade-up-3"><div class="recg-img">🥗</div><div class="recg-body"><div class="recg-title">Salada com Cenoura</div><div class="recg-time">⏱ 5 min · Fácil</div><div class="recg-tags"><span class="recg-tag have">Cenoura ✓</span><span class="recg-tag miss">Limão ✗</span></div></div></div>
+          <div class="rec-card fade-up-4"><div class="recg-img">🍲</div><div class="recg-body"><div class="recg-title">Sopa de Legumes</div><div class="recg-time">⏱ 40 min · Médio</div><div class="recg-tags"><span class="recg-tag have">Cenoura ✓</span><span class="recg-tag miss">Caldo ✗</span></div></div></div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="go('v-home')"><div class="nav-icon">🏠</div><div class="nav-label">Início</div></div>
+        <div class="nav-item" onclick="go('v-fridge')"><div class="nav-icon">🧊</div><div class="nav-label">Geladeira</div></div>
+        <div class="nav-fab" onclick="go('v-add')">+</div>
+        <div class="nav-item active"><div class="nav-icon">🍽</div><div class="nav-label">Receitas</div></div>
+        <div class="nav-item" onclick="go('v-profile')"><div class="nav-icon">👤</div><div class="nav-label">Perfil</div></div>
+      </div>
+    </div>
+
+    <div class="view" id="v-shopping">
+      <div class="shopping">
+        <div class="shopping-header"><h2>🛒 Lista de Compras</h2><p class="sub">4 de 9 itens marcados</p></div>
+        <div class="shop-progress">
+          <div class="sp-top"><span class="sp-label">Progresso</span><span class="sp-val">44%</span></div>
+          <div class="sp-bar"><div class="sp-fill" id="sp-fill" style="width:44%"></div></div>
+        </div>
+        <div class="shop-list">
+          <div class="shop-cat">🥦 Hortifruti</div>
+          <div class="shop-item"><div class="sh-check done" onclick="toggleCheck(this)">✓</div><span class="sh-name done">Alface Americana</span><span class="sh-qty">1 unid</span></div>
+          <div class="shop-item"><div class="sh-check" onclick="toggleCheck(this)"></div><span class="sh-name">Limão Siciliano</span><span class="sh-qty">4 unid</span></div>
+          <div class="shop-item"><div class="sh-check" onclick="toggleCheck(this)"></div><span class="sh-name">Brócolis</span><span class="sh-qty">1 maço</span></div>
+          <div class="shop-cat">🥛 Laticínios</div>
+          <div class="shop-item"><div class="sh-check done" onclick="toggleCheck(this)">✓</div><span class="sh-name done">Iogurte Natural</span><span class="sh-qty">2 potes</span></div>
+          <div class="shop-item"><div class="sh-check done" onclick="toggleCheck(this)">✓</div><span class="sh-name done">Leite Desnatado</span><span class="sh-qty">2 litros</span></div>
+          <div class="shop-cat">🌾 Grãos</div>
+          <div class="shop-item"><div class="sh-check done" onclick="toggleCheck(this)">✓</div><span class="sh-name done">Quinoa</span><span class="sh-qty">500g</span></div>
+          <div class="shop-item"><div class="sh-check" onclick="toggleCheck(this)"></div><span class="sh-name">Lentilha Vermelha</span><span class="sh-qty">500g</span></div>
+          <div class="shop-cat">🧴 Outros</div>
+          <div class="shop-item"><div class="sh-check" onclick="toggleCheck(this)"></div><span class="sh-name">Azeite Extra Virgem</span><span class="sh-qty">500ml</span></div>
+          <div class="shop-item"><div class="sh-check" onclick="toggleCheck(this)"></div><span class="sh-name">Mel Natural</span><span class="sh-qty">1 frasco</span></div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="go('v-home')"><div class="nav-icon">🏠</div><div class="nav-label">Início</div></div>
+        <div class="nav-item active"><div class="nav-icon">🧊</div><div class="nav-label">Geladeira</div></div>
+        <div class="nav-fab" onclick="go('v-add')">+</div>
+        <div class="nav-item" onclick="go('v-recipes')"><div class="nav-icon">🍽</div><div class="nav-label">Receitas</div></div>
+        <div class="nav-item" onclick="go('v-profile')"><div class="nav-icon">👤</div><div class="nav-label">Perfil</div></div>
+      </div>
+    </div>
+
+    <div class="view" id="v-notif">
+      <div class="notif">
+        <div class="notif-header"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:20px;cursor:pointer" onclick="go('v-home')">←</span><h2 style="margin:0">Notificações</h2></div></div>
+        <div class="notif-list">
+          <div class="notif-item fade-up"><div class="ni-dot"></div><div class="ni-body"><div class="t">⚠️ Seu leite vence hoje!</div><div class="s">Use antes que estrague. Sugestão: vitamina ou omelete</div><div class="ni-time">Agora mesmo</div></div></div>
+          <div class="notif-item fade-up-2"><div class="ni-dot"></div><div class="ni-body"><div class="t">🍳 Você pode fazer omelete agora</div><div class="s">Com ovos, queijo e tomates disponíveis — apenas 10 minutos</div><div class="ni-time">15 min atrás</div></div></div>
+          <div class="notif-item fade-up-3"><div class="ni-dot"></div><div class="ni-body"><div class="t">🛒 3 itens da lista acabando</div><div class="s">Azeite, Mel e Limão estão acabando na sua despensa</div><div class="ni-time">2h atrás</div></div></div>
+          <div class="notif-item fade-up-4"><div class="ni-dot read"></div><div class="ni-body"><div class="t" style="color:var(--gray5)">💰 Economia do mês: R$127</div><div class="s">Você evitou desperdício de 2,3kg de alimentos este mês!</div><div class="ni-time">Ontem</div></div></div>
+          <div class="notif-item"><div class="ni-dot read"></div><div class="ni-body"><div class="t" style="color:var(--gray5)">🏆 Meta atingida!</div><div class="s">Zero desperdício por 7 dias consecutivos. Incrível!</div><div class="ni-time">2 dias atrás</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="v-profile">
+      <div class="profile">
+        <div class="profile-header">
+          <div class="ph-avatar">AB</div>
+          <div class="ph-name">Ana Beatriz Silva</div>
+          <div class="ph-email">ana.beatriz@email.com</div>
+          <div class="ph-badge">⚡ Plano Free</div>
+        </div>
+        <div class="profile-content">
+          <div class="stats-grid fade-up">
+            <div class="stat-card"><div class="sc-icon">💰</div><div><span class="sc-val">R$127</span> <span class="sc-unit">/mês</span></div><div class="sc-lbl">Economizado</div></div>
+            <div class="stat-card"><div class="sc-icon">♻️</div><div><span class="sc-val">2,3</span> <span class="sc-unit">kg</span></div><div class="sc-lbl">Desperdício evitado</div></div>
+            <div class="stat-card"><div class="sc-icon">🏆</div><div><span class="sc-val">7</span> <span class="sc-unit">dias</span></div><div class="sc-lbl">Sequência zero desperdício</div></div>
+            <div class="stat-card"><div class="sc-icon">🍽</div><div><span class="sc-val">42</span> <span class="sc-unit">receitas</span></div><div class="sc-lbl">Preparadas este mês</div></div>
+          </div>
+          <button style="width:100%;background:linear-gradient(135deg,var(--em),var(--em-dark));color:#fff;border:none;padding:16px;border-radius:var(--r16);font-size:15px;font-weight:700;font-family:var(--font);cursor:pointer;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:8px" onclick="go('v-premium')">✨ Upgrade para Premium — R$19,90/mês</button>
+          <div class="menu-section fade-up-2">
+            <div class="menu-item"><div class="mi-icon">🎯</div><div class="mi-text"><div class="mi-title">Metas alimentares</div><div class="mi-sub">Configure seus objetivos</div></div><span class="mi-arrow">›</span></div>
+            <div class="menu-item"><div class="mi-icon">📊</div><div class="mi-text"><div class="mi-title">Relatórios</div><div class="mi-sub">Hábitos e progresso</div></div><span class="mi-arrow">›</span></div>
+            <div class="menu-item" onclick="go('v-shopping')"><div class="mi-icon">🛒</div><div class="mi-text"><div class="mi-title">Lista de compras</div><div class="mi-sub">9 itens pendentes</div></div><span class="mi-arrow">›</span></div>
+          </div>
+          <div class="menu-section fade-up-3">
+            <div class="menu-item"><div class="mi-icon">🔔</div><div class="mi-text"><div class="mi-title">Notificações</div><div class="mi-sub">Alertas de validade</div></div><span class="mi-arrow">›</span></div>
+            <div class="menu-item"><div class="mi-icon">🌙</div><div class="mi-text"><div class="mi-title">Tema escuro</div><div class="mi-sub">Automático</div></div><span style="font-size:12px;background:var(--em-light);color:var(--em-dark);padding:4px 10px;border-radius:20px;font-weight:600">Ativo</span></div>
+            <div class="menu-item"><div class="mi-icon">🔐</div><div class="mi-text"><div class="mi-title">Privacidade</div><div class="mi-sub">Dados e segurança</div></div><span class="mi-arrow">›</span></div>
+          </div>
+          <div class="menu-section fade-up-4">
+            <div class="menu-item"><div class="mi-icon">❓</div><div class="mi-text"><div class="mi-title">Ajuda e suporte</div></div><span class="mi-arrow">›</span></div>
+            <div class="menu-item" onclick="go('v-auth')"><div class="mi-icon">🚪</div><div class="mi-text"><div class="mi-title" style="color:#E8543A">Sair da conta</div></div><span class="mi-arrow" style="color:#E8543A">›</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="go('v-home')"><div class="nav-icon">🏠</div><div class="nav-label">Início</div></div>
+        <div class="nav-item" onclick="go('v-fridge')"><div class="nav-icon">🧊</div><div class="nav-label">Geladeira</div></div>
+        <div class="nav-fab" onclick="go('v-add')">+</div>
+        <div class="nav-item" onclick="go('v-recipes')"><div class="nav-icon">🍽</div><div class="nav-label">Receitas</div></div>
+        <div class="nav-item active"><div class="nav-icon">👤</div><div class="nav-label">Perfil</div></div>
+      </div>
+    </div>
+
+    <div class="view" id="v-premium">
+      <div class="premium">
+        <div class="premium-content">
+          <div class="prem-back" onclick="go('v-profile')">← Voltar</div>
+          <div class="prem-badge">⚡ FridgeMind Premium</div>
+          <div class="prem-title">Sua geladeira, no próximo nível.</div>
+          <div class="prem-sub">Acesso ilimitado à IA, relatórios avançados e muito mais para transformar sua alimentação.</div>
+          <div class="prem-features">
+            <div class="pf-item fade-up"><div class="pf-icon">🤖</div><div class="pf-text"><div class="t">IA Ilimitada</div><div class="s">Sugestões inteligentes sem limite</div></div></div>
+            <div class="pf-item fade-up-2"><div class="pf-icon">📊</div><div class="pf-text"><div class="t">Relatórios Avançados</div><div class="s">Análise detalhada de hábitos e gastos</div></div></div>
+            <div class="pf-item fade-up-3"><div class="pf-icon">🛒</div><div class="pf-text"><div class="t">Integração com Mercados</div><div class="s">Compre direto pelo app</div></div></div>
+            <div class="pf-item fade-up-4"><div class="pf-icon">📅</div><div class="pf-text"><div class="t">Histórico Completo</div><div class="s">Todo seu histórico alimentar</div></div></div>
+            <div class="pf-item" style="animation:fadeUp .4s .4s ease both"><div class="pf-icon">👨‍🍳</div><div class="pf-text"><div class="t">Receitas Premium</div><div class="s">+500 receitas exclusivas de chefs</div></div></div>
+          </div>
+          <div class="prem-plans">
+            <div class="plan-card sel" onclick="selectPlan(this)"><div class="plan-period">Mensal</div><div class="plan-price">R$19<span>,90/mês</span></div></div>
+            <div class="plan-card" onclick="selectPlan(this)" style="position:relative"><div class="plan-popular">⭐ Mais popular</div><div class="plan-period">Anual</div><div class="plan-price">R$199<span>/ano</span></div><div class="plan-save">Economize R$40!</div></div>
+          </div>
+          <button class="prem-cta">⚡ Começar Premium Agora</button>
+          <div class="prem-fine">Cancele a qualquer momento · Sem compromisso</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
